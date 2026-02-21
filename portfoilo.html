@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEJA | Cyber-Terminal 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --main-bg: #020202;
+            --cyber-yellow: #fcee0a;
+            --cyber-blue: #00f0ff;
+            --cyber-pink: #ff003c;
+            --grid-color: rgba(0, 240, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--main-bg);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: backgroundScroll 20s linear infinite;
+        }
+
+        @keyframes backgroundScroll { from { background-position: 0 0; } to { background-position: 0 500px; } }
+
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(0, 0, 0, 0.95); border-bottom: 2px solid var(--cyber-pink);
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+        }
+
+        .logo { font-family: 'Orbitron', sans-serif; color: #fff; text-shadow: 2px 2px 0px var(--cyber-blue); font-size: 1.5rem; }
+
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .glitch-name { font-family: 'Orbitron', sans-serif; font-size: clamp(4rem, 15vw, 8rem); font-weight: 900; color: #fff; text-shadow: 0.05em 0 0 var(--cyber-pink), -0.05em -0.025em 0 var(--cyber-blue); animation: glitch 725ms infinite; }
+        
+        @keyframes glitch { 
+            0%, 15%, 100% { text-shadow: 0.05em 0 0 var(--cyber-pink), -0.05em -0.025em 0 var(--cyber-blue); } 
+            16%, 49% { text-shadow: -0.05em -0.025em 0 var(--cyber-pink), 0.025em 0.035em 0 var(--cyber-blue); } 
+        }
+
+        .btn { padding: 1rem 2.5rem; background: var(--cyber-blue); color: #000; text-decoration: none; font-weight: 900; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%); border: none; cursor: pointer; display: inline-block; font-family: 'Orbitron'; transition: 0.3s; }
+        .btn:hover { background: var(--cyber-yellow); box-shadow: 0 0 20px var(--cyber-yellow); transform: scale(1.05); }
+
+        /* Switcher Styling */
+        .section-padding { padding: 120px 8%; background: rgba(0,0,0,0.85); min-height: 100vh; }
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; margin-bottom: 4rem; color: var(--cyber-yellow); text-align: center; border-bottom: 1px solid var(--cyber-yellow); display: inline-block; width: 100%; padding-bottom: 10px; }
+        
+        .main-container { position: relative; width: 100%; }
+        .project-view { display: block; animation: fadeIn 0.5s ease; } 
+        .detail-view { display: none; animation: glitchIn 0.4s ease-out; } 
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes glitchIn { 
+            0% { opacity: 0; transform: scale(0.9) skewX(-10deg); filter: hue-rotate(90deg); }
+            50% { opacity: 0.5; transform: scale(1.02) skewX(5deg); }
+            100% { opacity: 1; transform: scale(1) skewX(0); filter: hue-rotate(0deg); }
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .card { background: #000; border: 2px solid var(--cyber-blue); cursor: pointer; transition: 0.3s; clip-path: polygon(5% 0, 100% 0, 100% 95%, 95% 100%, 0 100%, 0 5%); }
+        .card:hover { border-color: var(--cyber-pink); transform: translateY(-5px); box-shadow: 0 0 15px rgba(255, 0, 60, 0.4); }
+        .card-img { height: 180px; background-size: cover; background-position: center; border-bottom: 1px solid var(--cyber-blue); filter: grayscale(1); transition: 0.3s; }
+        .card:hover .card-img { filter: grayscale(0); }
+        .card-content { padding: 1.2rem; }
+        .card-content h3 { font-family: 'Orbitron'; color: var(--cyber-yellow); font-size: 1.1rem; }
+
+        /* Panel Styling */
+        .info-panel { border: 2px solid var(--cyber-yellow); padding: 50px; background: #050505; clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%); position: relative; }
+        .info-panel h2 { font-family: 'Orbitron'; font-size: 2.5rem; color: var(--cyber-pink); margin-bottom: 15px; letter-spacing: 2px; }
+        .info-panel p { font-size: 1.2rem; color: #ddd; margin-bottom: 25px; border-left: 3px solid var(--cyber-blue); padding-left: 20px; }
+        .tag { background: rgba(0, 240, 255, 0.1); color: var(--cyber-blue); padding: 4px 12px; border: 1px solid var(--cyber-blue); margin-right: 8px; font-size: 0.9rem; font-weight: bold; }
+
+        /* Contact */
+        .contact-container { max-width: 600px; margin: 40px auto; background: #000; padding: 2.5rem; border: 1px solid var(--cyber-blue); }
+        input, textarea { width: 100%; padding: 1rem; margin-bottom: 1rem; background: #111; border: 1px solid #333; color: var(--cyber-blue); font-family: inherit; }
+        footer { text-align: center; padding: 3rem 0; color: #333; font-size: 0.8rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TEJA_CORE.exe</div>
+    </nav>
+
+    <section id="home" class="hero">
+        <p style="color: var(--cyber-yellow); letter-spacing: 3px;">SYSTEM_USER_IDENTIFIED</p>
+        <div class="glitch-name">TEJA</div>
+        <p style="letter-spacing: 8px; color: var(--cyber-blue); font-weight: 700;">DEVELOPER // ARCHITECT</p>
+        <br>
+        <a href="#work" class="btn">ACCESS DATA</a>
+    </section>
+
+    <section id="work" class="section-padding">
+        <div class="main-container">
+
+            <div id="main-grid" class="project-view">
+                <h2 class="section-title">ACTIVE_PROJECT_LOGS</h2>
+                <div class="grid">
+                    <div class="card" onclick="showDetail('data-systems')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600');"></div>
+                        <div class="card-content"><h3>[01] DATA_SYSTEMS</h3><p>SQL & Architecture Analysis</p></div>
+                    </div>
+                    <div class="card" onclick="showDetail('visual-narrative')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?w=600');"></div>
+                        <div class="card-content"><h3>[02] VISUAL_NARRATIVE</h3><p>Cinematic Media Production</p></div>
+                    </div>
+                    <div class="card" onclick="showDetail('ui-protocol')">
+                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600');"></div>
+                        <div class="card-content"><h3>[03] UI_PROTOCOL</h3><p>Cyber-Interface Deployment</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="data-systems" class="detail-view info-panel">
+                <h2>PROJECT: DATA_SYSTEMS</h2>
+                <p>Initializing SQL query optimization... <b>Done.</b> I focus on building robust database management systems and advanced data structures (AVL Trees, Heaps) for college-level and professional assignments.</p>
+                <div><span class="tag">SQL</span><span class="tag">DBMS</span><span class="tag">BACKEND</span></div><br>
+                <button class="btn" onclick="showGrid()">RETURN_TO_MENU</button>
+            </div>
+
+            <div id="visual-narrative" class="detail-view info-panel">
+                <h2>PROJECT: VISUAL_NARRATIVE</h2>
+                <p>Decoding media files... <b>Done.</b> Specialized in video editing and digital storytelling. I create cinematic experiences with a focus on mafia-genre narratives and creative scripts.</p>
+                <div><span class="tag">PREMIERE</span><span class="tag">STORYTELLING</span><span class="tag">VFX</span></div><br>
+                <button class="btn" onclick="showGrid()">RETURN_TO_MENU</button>
+            </div>
+
+            <div id="ui-protocol" class="detail-view info-panel">
+                <h2>PROJECT: UI_PROTOCOL</h2>
+                <p>Synchronizing neon interface... <b>Done.</b> Expert deployment of high-performance web UIs. Using CSS Grid and modern JS to build responsive "Night City" inspired layouts.</p>
+                <div><span class="tag">HTML5</span><span class="tag">CSS_GRID</span><span class="tag">JS_CORE</span></div><br>
+                <button class="btn" onclick="showGrid()">RETURN_TO_MENU</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="background: #000;">
+        <h2 class="section-title">ESTABLISH_UPLINK</h2>
+        <div class="contact-container">
+            <form action="https://formspree.io/f/thejesh667@gmail.com" method="POST">
+                <input type="text" name="name" placeholder="AUTH_ID" required>
+                <input type="email" name="email" placeholder="CONTACT_EMAIL" required>
+                <textarea name="message" rows="5" placeholder="ENCRYPTED_MESSAGE..." required></textarea>
+                <button type="submit" class="btn" style="width: 100%;">SEND SIGNAL</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>REPLICANT_OS v1.0 | © 2026 TEJA | Tirupati_Branch</p>
+    </footer>
+
+    <script>
+        function showDetail(id) {
+            document.getElementById('main-grid').style.display = 'none';
+            const details = document.getElementsByClassName('detail-view');
+            for (let i = 0; i < details.length; i++) { details[i].style.display = 'none'; }
+            
+            const target = document.getElementById(id);
+            target.style.display = 'block';
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showGrid() {
+            const details = document.getElementsByClassName('detail-view');
+            for (let i = 0; i < details.length; i++) { details[i].style.display = 'none'; }
+            document.getElementById('main-grid').style.display = 'block';
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
